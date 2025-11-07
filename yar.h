@@ -51,10 +51,10 @@
  */
 
 #define yar(type)   struct { type *items; size_t count; size_t capacity; }
-#define yar_append(array)   ((_yar_append((void**)&(array)->items, &(array)->count, &(array)->capacity, sizeof((array)->items[0])), \
-                              &(array)->items[(array)->count - 1]))
-#define yar_reserve(array, extra)       ((_yar_reserve((void**)&(array)->items, &(array)->count, &(array)->capacity, sizeof((array)->items[0]), (extra)), \
-                                          &(array)->items[(array)->count]))
+#define yar_append(array)   ((_yar_append((void**)&(array)->items, &(array)->count, &(array)->capacity, sizeof((array)->items[0])) ? \
+                              &(array)->items[(array)->count - 1] : NULL))
+#define yar_reserve(array, extra)       ((_yar_reserve((void**)&(array)->items, &(array)->count, &(array)->capacity, sizeof((array)->items[0]), (extra)) ? \
+                                          &(array)->items[(array)->count] : NULL))
 #define yar_append_many(array, data, num)   ((_yar_append_many((void**)&(array)->items, &(array)->count, &(array)->capacity, sizeof((array)->items[0]), 1 ? (data) : ((array)->items), (num)) ))
 #define yar_append_cstr(array, data)        yar_append_many(array, data, strlen(data))
 #define yar_insert(array, index, num)       ((_yar_insert((void**)&(array)->items, &(array)->count, &(array)->capacity, sizeof((array)->items[0]), index, num) ))
