@@ -75,6 +75,49 @@ int main()
 
     yar_free(&things);
 
+    // ----- Section: Remove beyond the bounds of things
+    for(int i = 0; i < 20; i++) {
+        yar_append(&things)->w = i;
+    }
+    size_t capacity = things.capacity;
+
+    assert(things.count == 20);
+    x = yar_remove(&things, 100, 10);
+    assert(things.count == 20);
+    assert(x == &things.items[things.count]);
+    assert(things.capacity == capacity);
+
+    x = yar_remove(&things, 20, 1);
+    assert(things.count == 20);
+    assert(x == &things.items[things.count]);
+
+    x = yar_remove(&things, 19, 100);
+    assert(things.count == 19);
+    assert(x == &things.items[things.count]);
+
+    x = yar_remove(&things, 10, 100);
+    assert(things.count == 10);
+    assert(x == &things.items[things.count]);
+
+    x = yar_remove(&things, 0, 100);
+    assert(things.count == 0);
+    assert(x == &things.items[things.count]);
+
+    // Again.. to be sure!
+    x = yar_remove(&things, 0, 100);
+    assert(things.count == 0);
+    assert(x == &things.items[things.count]);
+
+    // Assert none of the things changed the capacity
+    assert(things.capacity == capacity);
+
+    // Remove on empty and NULL pointer items should also work
+    yar_free(&things);
+    x = yar_remove(&things, 0, 100);
+    assert(things.count == 0);
+    assert(things.capacity == 0);
+    assert(x == NULL);
+
     // Just a yar_init test at the end here...
     yar(int) garbage;
     memset(&garbage, 0xCD, sizeof(garbage));

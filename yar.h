@@ -153,16 +153,18 @@ YARAPI void* _yar_insert(void** items_pointer, size_t* count, size_t* capacity, 
 
 YARAPI void* _yar_remove(void** items_pointer, size_t* count, size_t item_size, size_t index, size_t remove)
 {
-    if(remove >= *count) {
-        *count = 0;
-        return *items_pointer;
-    }
-    if (index >= *count) {
-        return *items_pointer;
-    }
     char* items = *items_pointer;
-    memmove(&items[item_size * index], &items[item_size * (index + remove)], item_size * (*count - (index + remove)));
-    *count -= remove;
+    if (index >= *count) {
+        return items + item_size * *count;
+    }
+    if (index + remove >= *count) {
+        *count = index;
+        return items + item_size * index;
+    }
+    if (remove > 0) {
+        memmove(&items[item_size * index], &items[item_size * (index + remove)], item_size * (*count - (index + remove)));
+        *count -= remove;
+    }
     return items + item_size * index;
 }
 
