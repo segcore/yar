@@ -1,5 +1,5 @@
 function(test name)
-    add_executable(${name} ${ARGV})
+    add_executable(${name} ${ARGN})
     target_link_libraries(${name} PRIVATE yar)
     add_test(NAME ${name} COMMAND ${name})
 endfunction()
